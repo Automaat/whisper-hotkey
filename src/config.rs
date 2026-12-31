@@ -31,6 +31,8 @@ pub enum ModelType {
     LargeV2,
     /// Large model v3 (multilingual)
     LargeV3,
+    /// Large model v3 turbo (multilingual, distilled decoder for faster inference)
+    LargeV3Turbo,
 }
 
 // Custom serde to serialize as "base.en" instead of "BaseEn"
@@ -70,6 +72,7 @@ impl ModelType {
             Self::LargeV1 => "large-v1",
             Self::LargeV2 => "large-v2",
             Self::LargeV3 => "large-v3",
+            Self::LargeV3Turbo => "large-v3-turbo",
         }
     }
 
@@ -88,6 +91,7 @@ impl ModelType {
             "large-v1" => Ok(Self::LargeV1),
             "large-v2" => Ok(Self::LargeV2),
             "large-v3" => Ok(Self::LargeV3),
+            "large-v3-turbo" => Ok(Self::LargeV3Turbo),
             _ => Err(format!("unknown model type: {s}")),
         }
     }

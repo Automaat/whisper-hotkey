@@ -126,10 +126,10 @@ impl AudioCapture {
         let is_recording_clone = Arc::clone(&is_recording);
         let mut producer = ring_buffer_producer;
 
-        let stream_config = supported_config.into();
+        let stream_config: cpal::StreamConfig = supported_config.into();
         let stream = device
             .build_input_stream(
-                &stream_config,
+                stream_config,
                 move |data: &[f32], _: &cpal::InputCallbackInfo| {
                     if is_recording_clone.load(Ordering::Relaxed) {
                         // Lock-free push to ring buffer

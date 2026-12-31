@@ -57,8 +57,7 @@ fn cleanup_recordings_in_dir(config: &RecordingConfig, dir: &PathBuf) -> Result<
         return Ok(0);
     }
 
-    // Sort by timestamp (newest first)
-    recordings.sort_by(|a, b| b.1.cmp(&a.1));
+    recordings.sort_by_key(|r| std::cmp::Reverse(r.1));
 
     let mut to_delete = HashSet::new();
 
